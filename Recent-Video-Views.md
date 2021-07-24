@@ -8,4 +8,4 @@ While outside the scope of this repository, if you wish to add this stat to Home
 
 [HACS YouTube Integration](https://github.com/custom-components/youtube)
 
-See either the ```sensors.yaml``` file in the ```\homeassistant``` folder, or watch my YouTube video on how to get latest video count from the integration and use it in Home Assistant.  Please do not post issues related to this integration here.  Instead, please post issues or PRs under the HACS YouTube Integration Github as I cannot provide support for this add-on.
+See either the ```sensors.yaml``` file in the ```\homeassistant``` folder, or watch my [YouTube video](https://youtu.be/UbXD4bT3uHE) on how to get latest video count from the integration and use it in Home Assistant.  Please do not post issues related to this integration here.  Instead, please post issues or PRs under the HACS YouTube Integration Github as I cannot provide support for this add-on.
