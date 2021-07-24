@@ -29,4 +29,16 @@ sensor:
     state_topic: "stat/youtube/subs"  #update if you used a different topic in the Settings.h file
 ```
 
+#### Limiting the number of notifications
+If you are an established channel that receives a large number of views and/or new subscribers with each new video, you may not wish to receive a notification for each.  You can set a limit on how often, or what thresholds will be used, to notify you within your Home Assistant notification.  To do this, you need to create an ```input_number``` entity for each stat where you want to set this threshold.  You will then update this number by your desired threshold amount as the last step in your automation.  For example, if you only want to receive a notification for each 100 new views of you latest video (instead of every view), create an ```input_number.youtube_last_count_max```.  Then in your automation that handles updates to the last viewed count, add the following service:
+
+```
+    - service: input_number.set_value
+      target:
+        entity_id: input_number.youtube_last_count_max
+      data:
+        value: "{{ (((trigger.to_state.state) | int) + 99) }}"  # will notify for each 100 views
+```
+Simply add your threshold value - 1 to the ```value``` statement above.  Now a notification will not be generated until the count exceeds this new max value.  This can be done for last views, total views and/or subscriber counts.  Note that due to the nature of the API, how often it refreshes and how quickly views and/or subscribers are generated, this won't necessarily always translate to exact values (e.g. 100, 200, 300).  For example, if you have 198 views and the next update reports 202, the threshold value will be increased by 99 in this example, and the next threshold will now be 301, meaning the next notification will occur with view 302.  If desired, you can always reset the ```input_number``` manually if desired, but this isn't a requirement.  The primary goal is to limit your notifications to an acceptable level.
+
 See the ```\homeassistant``` folder for more examples, including sample automations on how to use the bridge values.
