@@ -33,6 +33,7 @@ SETTING/Example|Valid Values and Notes
 ```ota_boot_time_window = 2500;```|Time (ms) to initialize OTA on boot
 ```ota_time_window = 20000;```|Window (ms) to start an OTA update
 ```timeBetweenRequests = 120000;```|How often (ms) to poll YouTube for stats (in milliseconds)
+```ha_discovery = false;```|Enable/disable Home Assistant MQTT Discovery (v1.10 and later)
 
 
 **Detailed settings descriptions**
@@ -63,3 +64,6 @@ When the board is placed into OTA mode for uploading (see OTA updating for how t
 
 *```timeBetweenRequests```* (milliseconds)
 This is how often the bridge will poll the YouTube API for state changes.  Google utilizes a quota and point system on how often APIs can be polled in a given day.  Currently, this is 10,000 points a day.  The API used here, using 1 point each time it is called.  You can set this value to limit how often the bridge calls the API.  I recommend setting to something like 60,000 (one minute) or 120,000 (two minutes) or even longer.
+
+*```ha_discovery```*
+This enables or disables Home Assistant MQTT Discovery.  If enabled, all available sensors are automatically created in Home Assistant and they do not need to be defined manually via YAML.  See the Wiki topic [MQTT \ Home Assistant](https://github.com/Resinchem/YouTube-to-HomeAssistant/wiki/MQTT-%5C-Home-Assistant) for more details on the sensors that are created if this option is enabled.  Only available in releases v1.10 and later.
