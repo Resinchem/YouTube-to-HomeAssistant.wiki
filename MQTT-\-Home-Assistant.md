@@ -16,7 +16,20 @@ TOPIC | PAYLOAD | NOTES
 ### Home Assistant
 
 #### MQTT Discovery
-MQTT Discovery is the on the development roadmap and will be implemented in the near future.  When available, sensors for each MQTT topic above will be automatically created for you in Home Assistant.  However, as of the current release, you must manually create a sensor for each desired value you wish to using in Home Assistant in your configuration.yaml file, or in a separate sensors.yaml file (if you are using a split configuration).
+Beginning with release v1.10, if Home Assistant MQTT Discovery is enabled in your settings (```ha_discovery = true;```), the discovery process will create all available sensors in Home Assistant without the need to manually define the sensors in YAML.  When enabled and the bridge is rebooted, the follow entities will appear in Home Assistant:
+
+*Sensors and States*
+Entity_id|State values
+---------|--------
+```sensor.youtube_api_status```|```API_OK``` or ```API_FAILED```
+```sensor.youtube_subscribers```|Count of current subscribers
+```sensor.youtube_total_views```|Total channel views
+```sensor.youtube_videos```|Count of published videos
+
+If you do not want all of these entities (for example, you only have one door and don't need sensors or switches for the other doors), you can either disable the entity in Home Assistant, or you can disable MQTT Discovery and define your own sensors via YAML.  **Note**: Binary sensors and switches that do not have a corresponding physical door attached to Tailwind will always show a state of 'on' (open).
+
+If you wish to disable MQTT Discover *after* the entities have already been created, just set ```ha_discovery = false;``` in the Settings.h file and upload the sketch to the bridge again.  Upon boot, the entities will be removed from Home Assistant.  If you used these entities in any scripts, automations or Lovelace cards, you will need to remove or update those items as well.
+
 
 #### Manually creating sensors
 
