@@ -1,6 +1,6 @@
 ## MQTT and Home Assistant
 ### MQTT
-The following is a list of the current MQTT topics and valid payloads supported by the YouTube API and YouTube-to-HomeAssistant bridge.  The values ```MQTT_TOPIC_SUB``` and ```MQTT_TOPIC_PUB``` will be substituted with the topics you define in the settings file.  See the [Credentials and Settings](https://github.com/Resinchem/YouTube-to-HomeAssistant/wiki/Credentials-and-Settings) page for more information on defining your own MQTT topics.
+The following is a list of the current MQTT topics and valid payloads supported by the YouTube API and YouTube-to-HomeAssistant bridge.  The values ```MQTT_TOPIC_SUB``` and ```MQTT_TOPIC_PUB``` will be substituted with the topics you define in the settings file.  See the [Credentials and Settings](https://github.com/Resinchem/YouTube-to-HomeAssistant/wiki/Credentials-and-Settings-Files) page for more information on defining your own MQTT topics.
 
 *Command Topics* - issued TO the bridge to issue commands to YouTube
 
