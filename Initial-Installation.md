@@ -31,4 +31,4 @@ Install any missing libraries via the Library Manager
 
 At this point, you can disconnect the bridge from the computer and move to any other location as long as the bridge can receive an adequate WiFi signal on the same SSID as your Home Assistant installation.  You can power the bridge using a standard cell phone charger, or any other 5V DC power source.  Any future uploads to the code can be performed over-the-air (See [OTA Updates](https://github.com/Resinchem/YouTube-to-HomeAssistant/wiki/OTA-Updates) for more info).
 
-The bridge should be fully operational.  However, values won't be available in Home Assistant until you create the MQTT sensors.
+The bridge should be fully operational.  If Home Assistant Discovery is enabled in the Settings.h file, the new sensors should immediately be available in Home Assistant.  Otherwise, you must manually create these sensors via YAML.
