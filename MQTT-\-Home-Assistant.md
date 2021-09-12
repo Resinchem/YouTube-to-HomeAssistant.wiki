@@ -7,6 +7,7 @@ The following is a list of the current MQTT topics and valid payloads supported 
 **None - future versions may support this feature**
 
 *State Topics* - sent FROM the bridge to MQTT broker
+
 TOPIC | PAYLOAD | NOTES
 -------|----------|-----
 ```MQTT_TOPIC_PUB/subs```|```numeric```|Current number of subscribers to the channel
@@ -19,6 +20,7 @@ TOPIC | PAYLOAD | NOTES
 Beginning with release v1.10, if Home Assistant MQTT Discovery is enabled in your settings (```ha_discovery = true;```), the discovery process will create all available sensors in Home Assistant without the need to manually define the sensors in YAML.  When enabled and the bridge is rebooted, the follow entities will appear in Home Assistant:
 
 *Sensors and States*
+
 Entity_id|State values
 ---------|--------
 ```sensor.youtube_api_status```|```API_OK``` or ```API_FAILED```
